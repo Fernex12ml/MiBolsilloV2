@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:MiBolsillo.Views"
+       x:Class="MiBolsillo.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#FFFEFA"
+       Shell.ForegroundColor="#123C32"
+       Shell.TitleColor="#123C32"
+       Shell.UnselectedColor="#87918B">
+    <TabBar Route="main">
+        <ShellContent Title="Inicio" Route="home" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Movimientos" Route="movements" ContentTemplate="{DataTemplate views:MovementsPage}" />
+        <ShellContent Title="+ Nuevo" Route="new" ContentTemplate="{DataTemplate views:NewMovementPage}" />
+        <ShellContent Title="Presupuesto" Route="budget" ContentTemplate="{DataTemplate views:BudgetPage}" />
+        <ShellContent Title="Resumen" Route="summary" ContentTemplate="{DataTemplate views:SummaryPage}" />
+    </TabBar>
+</Shell>

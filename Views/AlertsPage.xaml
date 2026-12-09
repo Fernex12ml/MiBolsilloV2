@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiBolsillo.Views.AlertsPage"
+             Title="Alertas" BackgroundColor="{StaticResource Background}">
+    <Grid RowDefinitions="Auto,*" Padding="18,16">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <Button Text="‹" FontSize="24" WidthRequest="38" HeightRequest="38" BackgroundColor="{StaticResource Surface}" TextColor="{StaticResource Primary}" Clicked="OnBackClicked" />
+            <Label Grid.Column="1" Text="Alertas" Style="{StaticResource PageTitle}" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="Marcar leídas" FontSize="11" BackgroundColor="Transparent" TextColor="{StaticResource Success}" Padding="0" Clicked="OnMarkReadClicked" />
+        </Grid>
+        <Grid Grid.Row="1">
+            <CollectionView x:Name="AlertList" SelectionMode="None" Margin="0,15,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="14" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="42,*" ColumnSpacing="10">
+                                <Border BackgroundColor="{StaticResource PrimaryLight}" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="40" HeightRequest="40">
+                                    <Label Text="{Binding Icon}" FontSize="18" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                                        <Label Grid.Column="1" Text="{Binding Time}" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                                    </Grid>
+                                    <Label Text="{Binding Message}" FontSize="12" TextColor="{StaticResource TextMuted}" LineBreakMode="WordWrap" />
+                                    <Label Text="Nueva" IsVisible="{Binding IsNew}" FontSize="10" TextColor="{StaticResource Success}" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label x:Name="EmptyLabel" Text="No tienes alertas por ahora" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False" />
+        </Grid>
+    </Grid>
+</ContentPage>

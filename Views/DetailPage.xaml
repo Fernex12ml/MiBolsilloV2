@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiBolsillo.Views.DetailPage"
+             Title="Detalle" BackgroundColor="{StaticResource Background}">
+    <Grid RowDefinitions="*,Auto" Padding="18">
+        <ScrollView>
+            <VerticalStackLayout Spacing="14">
+                <Label Text="Detalle del movimiento" Style="{StaticResource PageTitle}" />
+                <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 22" Padding="24">
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label x:Name="CategoryIconLabel" Text="●" FontSize="30" TextColor="{StaticResource Accent}" />
+                        <Label x:Name="AmountLabel" Text="−$0.00" FontSize="32" FontAttributes="Bold" TextColor="White" />
+                        <Label x:Name="TitleLabel" Text="Nombre del movimiento" FontSize="14" TextColor="#DCEBE4" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="15">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="16">
+                        <Label Text="Tipo" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="TypeLabel" Grid.Column="1" Text="Gasto" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="1" Text="Categoría" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="CategoryLabel" Grid.Row="1" Grid.Column="1" Text="Comida" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="2" Text="Fecha" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="DateLabel" Grid.Row="2" Grid.Column="1" Text="Hoy" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Grid.Row="3" Text="Nota" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="NoteLabel" Grid.Row="3" Grid.Column="1" Text="Sin nota" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" HorizontalTextAlignment="End" />
+                    </Grid>
+                </Border>
+                <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="15">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Efecto en tu presupuesto" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label x:Name="EffectLabel" Text="Comida: $0 de $0" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <ProgressBar x:Name="EffectProgress" Progress="0" ProgressColor="{StaticResource Accent}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="9">
+            <Button Text="Editar" Style="{StaticResource PrimaryButton}" Clicked="OnEditClicked" />
+            <Button Grid.Column="1" Text="Eliminar" Style="{StaticResource SecondaryButton}" TextColor="{StaticResource Danger}" Clicked="OnDeleteClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiBolsillo.Views.MovementsPage"
+             Title="Movimientos" BackgroundColor="{StaticResource Background}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="18,16">
+        <Label Text="Movimientos" Style="{StaticResource PageTitle}" />
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+            <SearchBar x:Name="SearchInput" Placeholder="Buscar movimientos" BackgroundColor="{StaticResource Surface}" TextChanged="OnSearchChanged" />
+            <Picker x:Name="FilterPicker" Title="Filtrar movimientos" SelectedIndexChanged="OnFilterChanged">
+                <Picker.Items>
+                    <x:String>Todos</x:String>
+                    <x:String>Gastos</x:String>
+                    <x:String>Ingresos</x:String>
+                </Picker.Items>
+            </Picker>
+            <Label x:Name="CountLabel" Text="Historial" Style="{StaticResource MutedLabel}" />
+        </VerticalStackLayout>
+        <Grid Grid.Row="2">
+            <CollectionView x:Name="MovementList" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="13" Margin="0,0,0,9">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnMovementTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="42,*,Auto" ColumnSpacing="10">
+                                <Border BackgroundColor="{StaticResource PrimaryLight}" StrokeThickness="0" StrokeShape="RoundRectangle 21" WidthRequest="40" HeightRequest="40">
+                                    <Label Text="{Binding CategoryIcon}" FontSize="18" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" FontSize="14" />
+                                    <Label Text="{Binding Subtitle}" TextColor="{StaticResource TextMuted}" FontSize="11" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding SignedAmount}" TextColor="{StaticResource Primary}" FontAttributes="Bold" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label x:Name="EmptyLabel" Text="No se encontraron movimientos." TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False" />
+        </Grid>
+    </Grid>
+</ContentPage>

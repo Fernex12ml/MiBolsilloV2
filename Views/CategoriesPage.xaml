@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiBolsillo.Views.CategoriesPage"
+             Title="Categorías" BackgroundColor="{StaticResource Background}">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,16">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <Button Text="‹" FontSize="24" WidthRequest="38" HeightRequest="38" BackgroundColor="{StaticResource Surface}" TextColor="{StaticResource Primary}" Clicked="OnBackClicked" />
+            <Label Grid.Column="1" Text="Categorías" Style="{StaticResource PageTitle}" VerticalOptions="Center" />
+        </Grid>
+        <CollectionView Grid.Row="1" x:Name="CategoryList" SelectionMode="None" Margin="0,12">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="13" Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="34,*,Auto,Auto" ColumnSpacing="7">
+                            <Label Text="{Binding Icon}" FontSize="20" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                                <Label Text="{Binding LimitText}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2" Text="Editar" FontSize="11" Padding="8,4" HeightRequest="34" BackgroundColor="{StaticResource PrimaryLight}" TextColor="{StaticResource Primary}" Clicked="OnEditCategoryClicked" />
+                            <Button Grid.Column="3" Text="×" FontSize="18" Padding="8,4" HeightRequest="34" BackgroundColor="Transparent" TextColor="{StaticResource Danger}" Clicked="OnDeleteCategoryClicked" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <VerticalStackLayout Grid.Row="2" Spacing="10">
+            <Border x:Name="EditorPanel" IsVisible="False" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource Line}" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="14">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="EditorTitle" Text="Editar categoría" Style="{StaticResource SectionTitle}" />
+                    <Label Text="Nombre" Style="{StaticResource MutedLabel}" />
+                    <Entry x:Name="NameEntry" Style="{StaticResource FieldEntry}" Placeholder="Ej. Salud" />
+                    <Label Text="Límite mensual" Style="{StaticResource MutedLabel}" />
+                    <Entry x:Name="LimitEntry" Style="{StaticResource FieldEntry}" Placeholder="$ 0" Keyboard="Numeric" />
+                    <Label Text="Ícono (emoji o símbolo)" Style="{StaticResource MutedLabel}" />
+                    <Entry x:Name="IconEntry" Style="{StaticResource FieldEntry}" Placeholder="●" MaxLength="4" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Text="Guardar" Style="{StaticResource PrimaryButton}" Clicked="OnSaveCategoryClicked" />
+                        <Button Grid.Column="1" Text="Cancelar" Style="{StaticResource SecondaryButton}" Clicked="OnCancelEditorClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <Button x:Name="AddButton" Text="+ Nueva categoría" Style="{StaticResource PrimaryButton}" Clicked="OnAddCategoryClicked" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

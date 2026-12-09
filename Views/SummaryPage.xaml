@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiBolsillo.Views.SummaryPage"
+             Title="Resumen" BackgroundColor="{StaticResource Background}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,26" Spacing="15">
+            <Grid ColumnDefinitions="*,Auto,*" VerticalOptions="Center">
+                <Label Text="Resumen" Style="{StaticResource PageTitle}" />
+                <Label Grid.Column="2" x:Name="MonthLabel" Text="Noviembre 2026" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="End" VerticalOptions="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="11">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Ingresos" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="IncomeLabel" Text="$0" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Success}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="11">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Gastos" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <Label x:Name="ExpensesLabel" Text="$0" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" BackgroundColor="{StaticResource Primary}" StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="11">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Balance" FontSize="11" TextColor="#DCEBE4" />
+                        <Label x:Name="BalanceLabel" Text="$0" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+            <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="15">
+                <VerticalStackLayout Spacing="13">
+                    <Label Text="¿En qué se va tu dinero?" Style="{StaticResource SectionTitle}" />
+                    <Grid ColumnDefinitions="110,*" ColumnSpacing="15">
+                        <Border WidthRequest="105" HeightRequest="105" StrokeThickness="11" Stroke="{StaticResource PrimaryLight}" StrokeShape="RoundRectangle 55" HorizontalOptions="Center" VerticalOptions="Center">
+                            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="0">
+                                <Label Text="Gastado" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                                <Label x:Name="DonutTotalLabel" Text="$0" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <CollectionView Grid.Column="1" x:Name="CategorySummaryList" SelectionMode="None" VerticalScrollBarVisibility="Never">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                        <Label Text="{Binding Name}" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                                        <Label Grid.Column="1" Text="{Binding PercentText}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Gasto por semana" Style="{StaticResource SectionTitle}" />
+                    <CollectionView x:Name="WeeklyList" ItemsLayout="HorizontalList" HeightRequest="120" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout WidthRequest="72" Spacing="7" VerticalOptions="End">
+                                    <Label Text="{Binding AmountText}" FontSize="10" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                                    <ProgressBar Progress="{Binding Progress}" ProgressColor="{StaticResource Accent}" HeightRequest="15" Rotation="-90" />
+                                    <Label Text="{Binding WeekName}" FontSize="11" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="#FFF1CC" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="14">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Consejo del mes" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Label x:Name="TipLabel" Text="Registra tus movimientos para recibir consejos según tus gastos." FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

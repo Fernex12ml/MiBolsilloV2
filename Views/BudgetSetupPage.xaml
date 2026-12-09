@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiBolsillo.Views.BudgetSetupPage"
+             Title="Primer presupuesto"
+             BackgroundColor="{StaticResource Background}">
+    <Grid RowDefinitions="*,Auto" Padding="22">
+        <ScrollView>
+            <VerticalStackLayout Spacing="14">
+                <Label Text="PASO 2 DE 2" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Success}" CharacterSpacing="1.2" />
+                <Label Text="¿Cuánto dinero tienes al mes?" Style="{StaticResource PageTitle}" />
+                <Label Text="Presupuesto mensual" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                <Entry x:Name="BudgetEntry" Style="{StaticResource FieldEntry}" Placeholder="$ 0.00" Keyboard="Numeric" />
+                <Label Text="Suma tu beca, apoyo familiar o ingresos propios." Style="{StaticResource MutedLabel}" />
+                <Label Text="Reparte por categoría" Style="{StaticResource SectionTitle}" Margin="0,10,0,0" />
+                <Grid ColumnDefinitions="*,120" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                    <Label Text="🍽  Comida" VerticalOptions="Center" />
+                    <Entry x:Name="FoodEntry" Grid.Column="1" Style="{StaticResource FieldEntry}" Placeholder="$ 0" Keyboard="Numeric" />
+                    <Label Text="🚌  Transporte" Grid.Row="1" VerticalOptions="Center" />
+                    <Entry x:Name="TransportEntry" Grid.Row="1" Grid.Column="1" Style="{StaticResource FieldEntry}" Placeholder="$ 0" Keyboard="Numeric" />
+                    <Label Text="📚  Escuela" Grid.Row="2" VerticalOptions="Center" />
+                    <Entry x:Name="SchoolEntry" Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldEntry}" Placeholder="$ 0" Keyboard="Numeric" />
+                    <Label Text="★  Ocio" Grid.Row="3" VerticalOptions="Center" />
+                    <Entry x:Name="LeisureEntry" Grid.Row="3" Grid.Column="1" Style="{StaticResource FieldEntry}" Placeholder="$ 0" Keyboard="Numeric" />
+                    <Label Text="●  Otros" Grid.Row="4" VerticalOptions="Center" />
+                    <Entry x:Name="OtherEntry" Grid.Row="4" Grid.Column="1" Style="{StaticResource FieldEntry}" Placeholder="$ 0" Keyboard="Numeric" />
+                </Grid>
+                <Border BackgroundColor="{StaticResource PrimaryLight}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="14">
+                    <VerticalStackLayout Spacing="3">
+                        <Label x:Name="DistributedLabel" Text="Repartido: $0 de $0" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Text="La suma de los límites no debe superar tu presupuesto mensual." FontSize="11" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Button Grid.Row="1" Text="Empezar" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" />
+    </Grid>
+</ContentPage>
